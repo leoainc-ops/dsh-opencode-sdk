@@ -1,0 +1,36 @@
+{
+  "name": "dsh-opencode-sdk",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "description": "DeepSeek Harness bundle that delegates self-contained tasks to free OpenCode models through the embedded @opencode/sdk host.",
+  "license": "UNLICENSED",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@opencode/sdk": "2.5.1",
+    "redis": "6.4.0"
+  }
+}

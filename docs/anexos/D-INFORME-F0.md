@@ -2,7 +2,7 @@
 id: "D"
 titulo: "Anexo D — Informe F0 (viabilidad del SDK)"
 estado: historico
-version: "0.2"
+version: "0.3"
 depende_de: []
 alimenta_a: []
 ultima_revision: "2026-12-15"
@@ -18,7 +18,7 @@ ultima_revision: "2026-12-15"
 
 **GO técnico condicionado.** `@opencode/sdk@2.5.1` carga y funciona bajo Node 24 y bajo el Electron
 de DSH; crea host, sesiones y se cierra; los módulos nativos probados cargan en ambas ABI; no se
-observó el CLI de OpenCode en la ruta de ejecución. **No se demostró todavía una respuesta real de un modelo**: los dos modelos gratuitos probados devolvieron `provider.free-limit` (HTTP 429) y el CLI sólo mostró la credencial "OpenCode Personal"; el host con una copia de la DB de OpenCode tampoco listó providers/modelos. No se pudo distinguir entre cuota gratuita agotada y credenciales no cargadas por el host embebido. F1 no debe empezar hasta cerrar esa verificación y la estrategia de empaquetado.
+observó el CLI de OpenCode en la ruta de ejecución. **No se demostró todavía una respuesta real de un modelo**: los modelos gratuitos probados devolvieron `provider.free-limit` (HTTP 429). Un host con una copia consistente de la DB de OpenCode cargó una credencial OAuth activa de "OpenCode Personal", pero siguió listando 0 providers/modelos y el free-limit persistió. La hipótesis de credencial no cargada no explica por sí sola el bloqueo; la evidencia apunta a cuota gratuita agotada, aunque el catálogo vacío del host sigue sin explicarse. F1 se inició con la autorización del propietario y pruebas con SDK simulado; la verificación E2E con modelo real queda pendiente de cuota.
 
 ## Entorno verificado
 
@@ -50,14 +50,14 @@ observó el CLI de OpenCode en la ruta de ejecución. **No se demostró todavía
 | Listener TCP del host | **No observado** en el PID del host, en Node ni en Electron; `server.info().urls = []`; router in-memory en el código |
 | Procesos hijos del SDK | No se observó CLI de OpenCode ni procesos hijos generados por el spike; el CLI usado para metadata fue aparte |
 | Catálogo de modelos del host SDK | `model.list()` y `provider.list()` devolvieron 0; el CLI listó 11 modelos `opencode/*` |
-| Autenticación real | **No verificada**. El CLI reporta "OpenCode Personal stored"; un host con una copia consistente de la DB de OpenCode y el directorio de configuración indicado siguió mostrando 0 providers/modelos y falló por free-limit |
+| Autenticación real | El CLI reporta "OpenCode Personal stored". Un host con una copia consistente de la DB de OpenCode cargó 1 credencial OAuth activa de `opencode` ("Personal"), pero mantuvo 0 providers/modelos y falló por free-limit |
 
 ## Evidencia de cuota y errores
 
 - `provider.free-limit`: `SessionStructuredError` en el mensaje del asistente y en el evento `idle`,
   con `status: 429`, `response.body` y `retryAfterMs` (en una corrida ~4,44 M ms). El resultado de la
   sesión fue `failed`, con tokens y costo en cero. No fue una excepción JavaScript de transporte.
-- La misma categoría `provider.free-limit` apareció con dos modelos gratuitos distintos y con una copia de la DB de autenticación; esto es compatible con una cuota gratuita compartida o con que el host embebido no haya cargado credenciales. No se pudo distinguir con la evidencia disponible.
+- La misma categoría `provider.free-limit` apareció con dos modelos gratuitos distintos y con una copia de la DB de autenticación que cargó la credencial OAuth de OpenCode Personal; el host mantuvo 0 providers/modelos y el free-limit persistió. La evidencia apunta a cuota gratuita agotada; el motivo del catálogo vacío sigue sin explicarse.
 - `provider.no-route`: sesión con modelo inexistente, sin `status`; mensaje `Model unavailable:
   opencode/no-such-model-xyz`.
 - Clasificación propuesta: `provider.free-limit`, `provider.quota`, `provider.rate-limit` y
@@ -117,6 +117,7 @@ como aceptación end-to-end aunque la viabilidad técnica esté demostrada. El b
 - [`A-LINEA-BASE-ACP.md`](A-LINEA-BASE-ACP.md)
 - [`B-EVALUACION-SDK.md`](B-EVALUACION-SDK.md)
 - [`C-DISPONIBILIDAD-DE-NOMBRES.md`](C-DISPONIBILIDAD-DE-NOMBRES.md)
+
 
 
 

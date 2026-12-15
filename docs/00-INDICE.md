@@ -17,9 +17,7 @@ qué orden, y cómo saber si está bien hecho.
 El portafolio sigue el modelo documental del proyecto `keeper-nativo`: un documento por pregunta,
 progresivo, intervinculado, ejecutable y con un contrato que manda sobre el resto.
 
-> **Estado del proyecto.** Fase de planificación. El plugin todavía no está implementado; F0 se ejecutó el 2026-12-15 y su resultado está en el [Anexo D](anexos/D-INFORME-F0.md). La línea
-> base es un plugin ACP local funcional (ver [Anexo A](anexos/A-LINEA-BASE-ACP.md)); el objetivo es
-> reemplazar el transporte ACP por `@opencode/sdk`, con modelo por tarea y rotación por cuota.
+> **Estado del proyecto.** F1 alfa implementada y en verificación. F0 se ejecutó el 2026-12-15 y su resultado está en el [Anexo D](anexos/D-INFORME-F0.md). El código del plugin vive en `plugin/` (`0.1.0-alpha.1`), con herramientas y pruebas unitarias; la verificación E2E con un modelo gratuito real queda pendiente de la cuota de OpenCode y de reiniciar DSH. La línea base es un plugin ACP local funcional (ver [Anexo A](anexos/A-LINEA-BASE-ACP.md)).
 
 ## Reglas del portafolio
 
@@ -173,5 +171,6 @@ Cada cláusula del contrato debe aparecer en los cuatro lugares. Si falta uno, n
 
 Leer [`01-VISION-Y-ALCANCE.md`](01-VISION-Y-ALCANCE.md). Quien vaya directo al plan, seguir
 [`12-PLAN-DE-ENTREGA.md`](12-PLAN-DE-ENTREGA.md) y luego [`13-BACKLOG.md`](13-BACKLOG.md).
+
 
 

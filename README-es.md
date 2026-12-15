@@ -1,30 +1,52 @@
 # dsh-opencode-sdk
 
-> **Repositorio de planificación.** La implementación del plugin todavía no está incluida.
+> **F1 alfa implementada; verificación viva con modelo pendiente.** La implementación del plugin vive
+> en [plugin/README.md](plugin/README.md).
 
-`dsh-opencode-sdk` es el bundle previsto para DeepSeek Harness (DSH) que integra OpenCode mediante
+`dsh-opencode-sdk` es un bundle de DeepSeek Harness (DSH) que integra OpenCode mediante
 `@opencode/sdk` como backend de subagentes. DSH sigue siendo responsable de la planificación, las
 decisiones, la descomposición de tareas, la comunicación y la revisión; OpenCode realiza la
 ejecución intensiva en tokens.
-
-El proyecto reemplaza el transporte ACP basado en un ejecutable externo por un host OpenCode
-embebido en el proceso. El plugin previsto agrega selección explícita de modelo por tarea y
-respaldo ante agotamiento de cuota, manteniendo delegación de una sola vez, directorio de trabajo
-explícito y un registro de ejecución auditable.
 
 ## Estado
 
 - Nombre: `dsh-opencode-sdk` (nombre sin alcance en npm verificado como libre el 2026-12-15).
 - Repositorio GitHub: [leoainc-ops/dsh-opencode-sdk](https://github.com/leoainc-ops/dsh-opencode-sdk).
-- Etapa actual: portafolio de planificación y el informe de viabilidad F0; todavía no hay código de plugin, release del paquete
-  ni publicación en npm.
-- Línea base: existe un plugin local funcional basado en ACP, descrito en el [Anexo A](docs/anexos/A-LINEA-BASE-ACP.md).
-- Informe F0: [Anexo D](docs/anexos/D-INFORME-F0.md) — go técnico condicionado; falta la respuesta real del modelo (auth/cuota).
+- Implementación: [plugin/package.json](plugin/package.json) `0.1.0-alpha.1`; 21 pruebas unitarias en verde.
+- Instalada en el perfil desktop del mantenedor. La última instalación informó **reinicio requerido**;
+  la corrida viva con modelo gratuito queda pendiente del reinicio de DSH y de una cuota gratuita de
+  OpenCode que actualmente devuelve `provider.free-limit`.
+- Línea base: el plugin local ACP funcional está descrito en el [Anexo A](docs/anexos/A-LINEA-BASE-ACP.md).
+- Informe F0: [Anexo D](docs/anexos/D-INFORME-F0.md) — go técnico condicionado.
+
+## Implementación F1
+
+- Proveedor `opencode-sdk`, herramienta `opencode_sdk` y política de delegación para DSH.
+- Cada delegación crea un host OpenCode embebido nuevo y una sesión de una sola vez; DSH recibe solo
+  la respuesta final mediante el aviso de finalización del subagente.
+- El campo opcional `model` enumera los modelos gratuitos de chat permitidos. El default es
+  `opencode/big-pickle`; `opencode/jev-1.13-free` es un modelo de decisión y queda fuera de la lista de chat.
+- Usa el directorio de configuración y la base de datos locales de OpenCode cuando existen, para
+  conservar autenticación y sesiones. No usa el ejecutable externo `opencode`.
+- `@opencode/sdk` se importa de forma diferida en la primera delegación. `redis` es dependencia
+  directa porque DSH instala los plugins con `autoInstallPeers: false`; el script de build de
+  `@parcel/watcher` requiere aprobación.
+
+Todavía no están implementados en F1: rotación de modelos, tope de concurrencia del plugin, perfil de
+permisos separado por tarea, página de ajustes, historial visual y diagnóstico de salud. El plugin
+hereda la configuración de permisos local de OpenCode. Ver [plugin/README.md](plugin/README.md).
+
+## Desarrollo
+
+```text
+cd plugin
+pnpm install
+pnpm test
+```
 
 ## Documentación
 
-La documentación del proyecto sigue el modelo de portafolio numerado usado por el proyecto
-`keeper-nativo`. Empezar por [docs/00-INDICE.md](docs/00-INDICE.md).
+El portafolio numerado empieza en [docs/00-INDICE.md](docs/00-INDICE.md). Puntos de entrada:
 
 - [Visión y alcance](docs/01-VISION-Y-ALCANCE.md)
 - [Contrato](docs/04-CONTRATO.md)
@@ -33,14 +55,11 @@ La documentación del proyecto sigue el modelo de portafolio numerado usado por 
 - [Plan de entrega](docs/12-PLAN-DE-ENTREGA.md)
 - [Backlog ejecutable](docs/13-BACKLOG.md)
 - [Pruebas](docs/14-PRUEBAS.md)
-- [Riesgos y supuestos](docs/18-RIESGOS-Y-SUPUESTOS.md)
 
 README en inglés: [README.md](README.md).
 
 ## Licencia
 
-Todavía no se eligió una licencia. La decisión está registrada en
-[docs/17-ADR.md](docs/17-ADR.md) y [docs/19-GOBIERNO.md](docs/19-GOBIERNO.md); hasta entonces el
-contenido del repositorio no está licenciado para redistribución.
-
-
+Todavía no se eligió una licencia; el paquete del plugin está marcado como `UNLICENSED`. La decisión
+está registrada en [docs/17-ADR.md](docs/17-ADR.md) y [docs/19-GOBIERNO.md](docs/19-GOBIERNO.md).
+Hasta entonces el contenido del repositorio no está licenciado para redistribución.

@@ -1,0 +1,4 @@
+- insert:
+    - id: opencode-sdk
+      name: dsh-opencode-sdk
+      config: {}

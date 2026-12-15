@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode SDK delegation",
+    "description": "Adds the opencode_sdk delegation tool backed by an embedded OpenCode SDK host. DSH keeps planning, decisions, and review while self-contained, token-heavy tasks run in OpenCode with free models chosen from an allowlist. Each task starts a fresh host and session and returns only its final answer; the external opencode executable is not required. This alpha does not rotate models or enforce a separate permission profile."
+  }
+}
