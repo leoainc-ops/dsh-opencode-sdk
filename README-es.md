@@ -16,9 +16,10 @@ explícito y un registro de ejecución auditable.
 
 - Nombre: `dsh-opencode-sdk` (nombre sin alcance en npm verificado como libre el 2026-12-15).
 - Repositorio GitHub: [leoainc-ops/dsh-opencode-sdk](https://github.com/leoainc-ops/dsh-opencode-sdk).
-- Etapa actual: portafolio de planificación; todavía no hay código de plugin, release del paquete
+- Etapa actual: portafolio de planificación y el informe de viabilidad F0; todavía no hay código de plugin, release del paquete
   ni publicación en npm.
 - Línea base: existe un plugin local funcional basado en ACP, descrito en el [Anexo A](docs/anexos/A-LINEA-BASE-ACP.md).
+- Informe F0: [Anexo D](docs/anexos/D-INFORME-F0.md) — go técnico condicionado; falta la respuesta real del modelo (auth/cuota).
 
 ## Documentación
 
@@ -41,3 +42,5 @@ README en inglés: [README.md](README.md).
 Todavía no se eligió una licencia. La decisión está registrada en
 [docs/17-ADR.md](docs/17-ADR.md) y [docs/19-GOBIERNO.md](docs/19-GOBIERNO.md); hasta entonces el
 contenido del repositorio no está licenciado para redistribución.
+
+

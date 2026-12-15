@@ -14,8 +14,9 @@ delegation, an explicit working directory, and an auditable run record.
 
 - Name: `dsh-opencode-sdk` (npm unscoped name checked free on 2026-12-15).
 - GitHub repository: [leoainc-ops/dsh-opencode-sdk](https://github.com/leoainc-ops/dsh-opencode-sdk).
-- Current stage: planning portfolio; no plugin code, package release, or npm publication yet.
+- Current stage: planning portfolio plus the F0 viability report; no plugin code, package release, or npm publication yet.
 - Baseline: a working ACP-based local plugin exists and is described in [Annex A](docs/anexos/A-LINEA-BASE-ACP.md).
+- F0 report: [Annex D](docs/anexos/D-INFORME-F0.md) — technical GO conditional; authentication/model response still pending.
 
 ## Documentation
 
@@ -38,3 +39,6 @@ Spanish README: [README-es.md](README-es.md).
 A license has not been selected yet. The decision is tracked in
 [docs/17-ADR.md](docs/17-ADR.md) and [docs/19-GOBIERNO.md](docs/19-GOBIERNO.md); until then the
 repository's contents are not licensed for redistribution.
+
+
+

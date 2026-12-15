@@ -17,7 +17,7 @@ qué orden, y cómo saber si está bien hecho.
 El portafolio sigue el modelo documental del proyecto `keeper-nativo`: un documento por pregunta,
 progresivo, intervinculado, ejecutable y con un contrato que manda sobre el resto.
 
-> **Estado del proyecto.** Fase de planificación. El plugin todavía no está implementado. La línea
+> **Estado del proyecto.** Fase de planificación. El plugin todavía no está implementado; F0 se ejecutó el 2026-12-15 y su resultado está en el [Anexo D](anexos/D-INFORME-F0.md). La línea
 > base es un plugin ACP local funcional (ver [Anexo A](anexos/A-LINEA-BASE-ACP.md)); el objetivo es
 > reemplazar el transporte ACP por `@opencode/sdk`, con modelo por tarea y rotación por cuota.
 
@@ -96,6 +96,7 @@ candidatos descartados están en el [Anexo C](anexos/C-DISPONIBILIDAD-DE-NOMBRES
 | A | [Anexo A — Línea base ACP](anexos/A-LINEA-BASE-ACP.md) | ¿qué plugin ya funciona y cuáles son sus límites? | historico |
 | B | [Anexo B — Evaluación del SDK](anexos/B-EVALUACION-SDK.md) | ¿qué sabemos de `@opencode/sdk` y qué falta probar? | historico |
 | C | [Anexo C — Disponibilidad de nombres](anexos/C-DISPONIBILIDAD-DE-NOMBRES.md) | ¿por qué este nombre? | historico |
+| D | [Anexo D — Informe F0](anexos/D-INFORME-F0.md) | ¿qué demostró la viabilidad del SDK y qué falta? | historico |
 
 ## Requisitos funcionales
 
@@ -172,3 +173,5 @@ Cada cláusula del contrato debe aparecer en los cuatro lugares. Si falta uno, n
 
 Leer [`01-VISION-Y-ALCANCE.md`](01-VISION-Y-ALCANCE.md). Quien vaya directo al plan, seguir
 [`12-PLAN-DE-ENTREGA.md`](12-PLAN-DE-ENTREGA.md) y luego [`13-BACKLOG.md`](13-BACKLOG.md).
+
+
