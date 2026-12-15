@@ -2,7 +2,7 @@
 id: "D"
 titulo: "Anexo D — Informe F0 (viabilidad del SDK)"
 estado: historico
-version: "0.1"
+version: "0.2"
 depende_de: []
 alimenta_a: []
 ultima_revision: "2026-12-15"
@@ -18,9 +18,7 @@ ultima_revision: "2026-12-15"
 
 **GO técnico condicionado.** `@opencode/sdk@2.5.1` carga y funciona bajo Node 24 y bajo el Electron
 de DSH; crea host, sesiones y se cierra; los módulos nativos probados cargan en ambas ABI; no se
-observó el CLI de OpenCode en la ruta de ejecución. **No se demostró todavía una respuesta real de
-un modelo** por un error de cuota/auth observado en el host embebido. F1 no debe empezar hasta
-cerrar esa verificación y la estrategia de empaquetado.
+observó el CLI de OpenCode en la ruta de ejecución. **No se demostró todavía una respuesta real de un modelo**: los dos modelos gratuitos probados devolvieron `provider.free-limit` (HTTP 429) y el CLI sólo mostró la credencial "OpenCode Personal"; el host con una copia de la DB de OpenCode tampoco listó providers/modelos. No se pudo distinguir entre cuota gratuita agotada y credenciales no cargadas por el host embebido. F1 no debe empezar hasta cerrar esa verificación y la estrategia de empaquetado.
 
 ## Entorno verificado
 
@@ -47,18 +45,19 @@ cerrar esa verificación y la estrategia de empaquetado.
 | `sessions.create({ model: { providerID, id } })` | **PASS**: sesiones con `opencode/big-pickle` y `opencode/deepseek-v4.1-flash-free` |
 | `sessions.switchModel({ sessionID, model })` | **PASS**: el modelo de sesión cambia |
 | Modelo inválido | La sesión se crea con el ID inválido; el prompt falla con `provider.no-route` / `Model unavailable` |
-| Prompt real "Responde únicamente OK" | La llamada se acepta, pero la sesión termina en `provider.free-limit` (HTTP 429, `retryAfterMs`); **no hay texto final** |
+| Prompt real "Responde únicamente OK" | La llamada se acepta; con `opencode/big-pickle` y con `opencode/deepseek-v4.1-flash-free` la sesión termina en `provider.free-limit` (HTTP 429, `retryAfterMs`); **no hay texto final** |
 | Módulos nativos bajo ABI 137 y 149 | **PASS**: `@parcel/watcher`, `@lydell/node-pty`, `@ff-labs/fff-node`, `@silvia-odwyer/photon-node` cargan; sin error de ABI/`dlopen` |
 | Listener TCP del host | **No observado** en el PID del host, en Node ni en Electron; `server.info().urls = []`; router in-memory en el código |
 | Procesos hijos del SDK | No se observó CLI de OpenCode ni procesos hijos generados por el spike; el CLI usado para metadata fue aparte |
 | Catálogo de modelos del host SDK | `model.list()` y `provider.list()` devolvieron 0; el CLI listó 11 modelos `opencode/*` |
-| Autenticación real | **No verificada**; no se provocó un error de auth ni se obtuvo una respuesta con credenciales efectivas |
+| Autenticación real | **No verificada**. El CLI reporta "OpenCode Personal stored"; un host con una copia consistente de la DB de OpenCode y el directorio de configuración indicado siguió mostrando 0 providers/modelos y falló por free-limit |
 
 ## Evidencia de cuota y errores
 
 - `provider.free-limit`: `SessionStructuredError` en el mensaje del asistente y en el evento `idle`,
   con `status: 429`, `response.body` y `retryAfterMs` (en una corrida ~4,44 M ms). El resultado de la
   sesión fue `failed`, con tokens y costo en cero. No fue una excepción JavaScript de transporte.
+- La misma categoría `provider.free-limit` apareció con dos modelos gratuitos distintos y con una copia de la DB de autenticación; esto es compatible con una cuota gratuita compartida o con que el host embebido no haya cargado credenciales. No se pudo distinguir con la evidencia disponible.
 - `provider.no-route`: sesión con modelo inexistente, sin `status`; mensaje `Model unavailable:
   opencode/no-such-model-xyz`.
 - Clasificación propuesta: `provider.free-limit`, `provider.quota`, `provider.rate-limit` y
@@ -109,8 +108,8 @@ como aceptación end-to-end aunque la viabilidad técnica esté demostrada. El b
 
 - ¿Por qué `model.list()`/`provider.list()` del host devuelven vacío mientras el CLI lista 11
   modelos? ¿Es autenticación, configuración o una API que requiere otra inicialización?
-- ¿El `provider.free-limit` es cuota realmente agotada o falta de credenciales cargadas?
-- ¿La cuota gratuita es compartida o por modelo? No se consumió cuota adicional para probarlo.
+- ¿El `provider.free-limit` es cuota realmente agotada o falta de credenciales cargadas? La prueba con la DB copiada no resolvió la duda.
+- ¿La cuota gratuita es compartida o por modelo? Dos modelos gratuitos devolvieron el mismo free-limit; no se probó un modelo pago.
 - ¿Los `FSWatcher` residuales se liberan con el GC o requieren cierre explícito?
 
 ## Referencias
@@ -118,3 +117,6 @@ como aceptación end-to-end aunque la viabilidad técnica esté demostrada. El b
 - [`A-LINEA-BASE-ACP.md`](A-LINEA-BASE-ACP.md)
 - [`B-EVALUACION-SDK.md`](B-EVALUACION-SDK.md)
 - [`C-DISPONIBILIDAD-DE-NOMBRES.md`](C-DISPONIBILIDAD-DE-NOMBRES.md)
+
+
+
